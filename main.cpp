@@ -7,9 +7,7 @@ extern "C" void serene_meadow();
 
 static void run_ops() {
     compute_kronecker_product_sum();
-    shift_right();
     find_maximal_prime_gap();
-    encode_ascii85_block();
 }
 
 int main() {
