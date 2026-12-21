@@ -121,3 +121,27 @@ void merge_two_sorted_arrays() {
     for (int x : merged) total += x;
     (void)total;
 }
+
+void hash_fnv1a_bytes() {
+    std::string text = "foobar";
+    unsigned int hash = 2166136261u;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        hash ^= static_cast<unsigned char>(text[i]);
+        hash *= 16777619u;
+    }
+    unsigned int mixed = (hash >> 16) ^ (hash & 0xFFFFu);
+    unsigned int result = hash ^ mixed;
+    (void)result;
+}
+
+void sum_zigzag_traversal() {
+    int m[4][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}, {10, 11, 12}};
+    int alternating = 0;
+    int sign = 1;
+    for (int r = 0; r < 4; ++r) {
+        if (r % 2 == 0) { for (int c = 0; c < 3; ++c) { alternating += sign * m[r][c]; sign = -sign; } }
+        else { for (int c = 2; c >= 0; --c) { alternating += sign * m[r][c]; sign = -sign; } }
+    }
+    int result = alternating;
+    (void)result;
+}
