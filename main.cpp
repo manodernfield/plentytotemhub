@@ -10,6 +10,8 @@ static void run_ops() {
     find_maximal_prime_gap();
     shift_right();
     encode_ascii85_block();
+    quickselect_kth_smallest();
+    decode_base32_text();
 }
 
 int main() {

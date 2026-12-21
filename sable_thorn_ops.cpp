@@ -60,3 +60,48 @@ void encode_ascii85_block() {
     std::size_t result = encoded.size();
     (void)result;
 }
+
+void quickselect_kth_smallest() {
+    std::vector<int> nums = {14, 2, 9, 31, 7, 25, 3, 18, 11, 6};
+    const int k = 4;
+    int lo = 0, hi = static_cast<int>(nums.size()) - 1;
+    int answer = 0;
+    while (lo <= hi) {
+        int pivot = nums[static_cast<std::size_t>(hi)];
+        int store = lo;
+        for (int i = lo; i < hi; ++i) {
+            if (nums[static_cast<std::size_t>(i)] < pivot) {
+                std::swap(nums[static_cast<std::size_t>(i)], nums[static_cast<std::size_t>(store)]);
+                ++store;
+            }
+        }
+        std::swap(nums[static_cast<std::size_t>(store)], nums[static_cast<std::size_t>(hi)]);
+        if (store == k - 1) { answer = nums[static_cast<std::size_t>(store)]; break; }
+        if (store < k - 1) lo = store + 1;
+        else hi = store - 1;
+    }
+    (void)answer;
+}
+
+void decode_base32_text() {
+    std::string encoded = "MZXW6YTBOI======";
+    const std::string alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+    std::vector<int> quintets; int padding = 0;
+    for (char ch : encoded) {
+        if (ch == '=') { ++padding; continue; }
+        std::size_t value = alphabet.find(ch);
+        if (value != std::string::npos) quintets.push_back(static_cast<int>(value));
+    }
+    std::string decoded; unsigned int accumulator = 0u;
+    int pending = 0;
+    for (int q : quintets) {
+        accumulator = (accumulator << 5) | static_cast<unsigned int>(q);
+        pending += 5;
+        if (pending >= 8) {
+            pending -= 8;
+            decoded.push_back(static_cast<char>((accumulator >> pending) & 0xFFu));
+        }
+    }
+    int result = static_cast<int>(decoded.size()) * 10 + padding + static_cast<int>(static_cast<unsigned char>(decoded.empty() ? '\0' : decoded[0]) % 7u);
+    (void)result;
+}
