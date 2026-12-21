@@ -85,3 +85,39 @@ void decode_base32_text() {
     int result = static_cast<int>(decoded.size()) * 10 + padding + static_cast<int>(static_cast<unsigned char>(decoded.empty() ? '\0' : decoded[0]) % 7u);
     (void)result;
 }
+
+void encode_ascii85_block() {
+    unsigned int words[2] = {0x12345678u, 0u};
+    std::string encoded;
+    for (int w = 0; w < 2; ++w) {
+        if (words[w] == 0u) {
+            encoded += 'z';
+            continue;
+        }
+        char group[5];
+        unsigned int value = words[w];
+        for (int k = 4; k >= 0; --k) {
+            group[k] = static_cast<char>('!' + value % 85u);
+            value /= 85u;
+        }
+        encoded.append(group, 5);
+    }
+    std::size_t result = encoded.size();
+    (void)result;
+}
+
+void merge_two_sorted_arrays() {
+    std::vector<int> first = {1, 4, 7, 10, 13};
+    std::vector<int> second = {2, 3, 7, 11, 12, 20};
+    std::vector<int> merged;
+    std::size_t i = 0, j = 0;
+    while (i < first.size() && j < second.size()) {
+        if (first[i] <= second[j]) merged.push_back(first[i++]);
+        else merged.push_back(second[j++]);
+    }
+    while (i < first.size()) merged.push_back(first[i++]);
+    while (j < second.size()) merged.push_back(second[j++]);
+    long total = 0;
+    for (int x : merged) total += x;
+    (void)total;
+}

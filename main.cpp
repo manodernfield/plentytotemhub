@@ -11,6 +11,8 @@ static void run_ops() {
     shift_right();
     quickselect_kth_smallest();
     decode_base32_text();
+    encode_ascii85_block();
+    merge_two_sorted_arrays();
 }
 
 int main() {
