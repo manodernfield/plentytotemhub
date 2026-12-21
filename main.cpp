@@ -9,7 +9,6 @@ static void run_ops() {
     compute_kronecker_product_sum();
     find_maximal_prime_gap();
     shift_right();
-    encode_ascii85_block();
     quickselect_kth_smallest();
     decode_base32_text();
 }
