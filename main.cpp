@@ -13,6 +13,8 @@ static void run_ops() {
     merge_two_sorted_arrays();
     hash_fnv1a_bytes();
     sum_zigzag_traversal();
+    shift_right();
+    encode_ascii85_block();
 }
 
 int main() {

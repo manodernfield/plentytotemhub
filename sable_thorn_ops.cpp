@@ -119,3 +119,29 @@ void sum_zigzag_traversal() {
     int result = alternating;
     (void)result;
 }
+
+void shift_right() {
+    unsigned int n = 256u;
+    unsigned int shifted = n >> 3;
+    (void)shifted;
+}
+
+void encode_ascii85_block() {
+    unsigned int words[2] = {0x12345678u, 0u};
+    std::string encoded;
+    for (int w = 0; w < 2; ++w) {
+        if (words[w] == 0u) {
+            encoded += 'z';
+            continue;
+        }
+        char group[5];
+        unsigned int value = words[w];
+        for (int k = 4; k >= 0; --k) {
+            group[k] = static_cast<char>('!' + value % 85u);
+            value /= 85u;
+        }
+        encoded.append(group, 5);
+    }
+    std::size_t result = encoded.size();
+    (void)result;
+}
