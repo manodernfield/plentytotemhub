@@ -8,10 +8,8 @@ extern "C" void serene_meadow();
 static void run_ops() {
     compute_kronecker_product_sum();
     find_maximal_prime_gap();
-    shift_right();
     quickselect_kth_smallest();
     decode_base32_text();
-    encode_ascii85_block();
     merge_two_sorted_arrays();
     hash_fnv1a_bytes();
     sum_zigzag_traversal();
