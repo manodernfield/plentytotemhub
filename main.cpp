@@ -13,10 +13,8 @@ static void run_ops() {
     merge_two_sorted_arrays();
     hash_fnv1a_bytes();
     sum_zigzag_traversal();
-    shift_right();
     generate_tribonacci_number();
     reflect_matrix_over_antidiagonal();
-    encode_ascii85_block();
     compute_mean_absolute_deviation();
 }
 

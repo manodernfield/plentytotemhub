@@ -120,12 +120,6 @@ void sum_zigzag_traversal() {
     (void)result;
 }
 
-void shift_right() {
-    unsigned int n = 256u;
-    unsigned int shifted = n >> 3;
-    (void)shifted;
-}
-
 void generate_tribonacci_number() {
     int n = 25;
     std::vector<long long> tri(static_cast<std::size_t>(n) + 1, 0);
@@ -147,26 +141,6 @@ void reflect_matrix_over_antidiagonal() {
     for (int i = 0; i < n; ++i) trace_after += m[i][i];
     int corner = m[0][n - 1] + m[n - 1][0];
     int result = trace_after * 100 + corner;
-    (void)result;
-}
-
-void encode_ascii85_block() {
-    unsigned int words[2] = {0x12345678u, 0u};
-    std::string encoded;
-    for (int w = 0; w < 2; ++w) {
-        if (words[w] == 0u) {
-            encoded += 'z';
-            continue;
-        }
-        char group[5];
-        unsigned int value = words[w];
-        for (int k = 4; k >= 0; --k) {
-            group[k] = static_cast<char>('!' + value % 85u);
-            value /= 85u;
-        }
-        encoded.append(group, 5);
-    }
-    std::size_t result = encoded.size();
     (void)result;
 }
 
