@@ -16,6 +16,8 @@ static void run_ops() {
     shift_right();
     generate_tribonacci_number();
     reflect_matrix_over_antidiagonal();
+    encode_ascii85_block();
+    compute_mean_absolute_deviation();
 }
 
 int main() {

@@ -149,3 +149,34 @@ void reflect_matrix_over_antidiagonal() {
     int result = trace_after * 100 + corner;
     (void)result;
 }
+
+void encode_ascii85_block() {
+    unsigned int words[2] = {0x12345678u, 0u};
+    std::string encoded;
+    for (int w = 0; w < 2; ++w) {
+        if (words[w] == 0u) {
+            encoded += 'z';
+            continue;
+        }
+        char group[5];
+        unsigned int value = words[w];
+        for (int k = 4; k >= 0; --k) {
+            group[k] = static_cast<char>('!' + value % 85u);
+            value /= 85u;
+        }
+        encoded.append(group, 5);
+    }
+    std::size_t result = encoded.size();
+    (void)result;
+}
+
+void compute_mean_absolute_deviation() {
+    double xs[7] = {2.0, 3.0, 6.0, 8.0, 11.0, 13.0, 20.0};
+    double mean = 0.0;
+    for (double x : xs) mean += x;
+    mean /= 7.0;
+    double deviation = 0.0;
+    for (double x : xs) deviation += x > mean ? x - mean : mean - x;
+    deviation /= 7.0;
+    (void)deviation;
+}
