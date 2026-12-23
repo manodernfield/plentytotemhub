@@ -145,3 +145,27 @@ void encode_ascii85_block() {
     std::size_t result = encoded.size();
     (void)result;
 }
+
+void generate_tribonacci_number() {
+    int n = 25;
+    std::vector<long long> tri(static_cast<std::size_t>(n) + 1, 0);
+    tri[1] = 1;
+    tri[2] = 1;
+    for (int i = 3; i <= n; ++i) {
+        tri[static_cast<std::size_t>(i)] = tri[static_cast<std::size_t>(i - 1)] + tri[static_cast<std::size_t>(i - 2)] + tri[static_cast<std::size_t>(i - 3)];
+    }
+    long long result = tri.back();
+    (void)result;
+}
+
+void reflect_matrix_over_antidiagonal() {
+    int m[4][4] = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}, {13, 14, 15, 16}};
+    const int n = 4;
+    for (int i = 0; i < n; ++i)
+        for (int j = 0; j < n - i; ++j) std::swap(m[i][j], m[n - 1 - j][n - 1 - i]);
+    int trace_after = 0;
+    for (int i = 0; i < n; ++i) trace_after += m[i][i];
+    int corner = m[0][n - 1] + m[n - 1][0];
+    int result = trace_after * 100 + corner;
+    (void)result;
+}

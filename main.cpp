@@ -15,6 +15,8 @@ static void run_ops() {
     sum_zigzag_traversal();
     shift_right();
     encode_ascii85_block();
+    generate_tribonacci_number();
+    reflect_matrix_over_antidiagonal();
 }
 
 int main() {
