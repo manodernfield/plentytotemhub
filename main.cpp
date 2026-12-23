@@ -14,7 +14,6 @@ static void run_ops() {
     hash_fnv1a_bytes();
     sum_zigzag_traversal();
     shift_right();
-    encode_ascii85_block();
     generate_tribonacci_number();
     reflect_matrix_over_antidiagonal();
 }
