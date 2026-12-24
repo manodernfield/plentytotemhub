@@ -8,7 +8,6 @@ extern "C" void serene_meadow();
 static void run_ops() {
     compute_kronecker_product_sum();
     quickselect_kth_smallest();
-    decode_base32_text();
     merge_two_sorted_arrays();
     sum_zigzag_traversal();
     generate_tribonacci_number();

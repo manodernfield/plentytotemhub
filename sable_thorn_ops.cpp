@@ -39,29 +39,6 @@ void quickselect_kth_smallest() {
     (void)answer;
 }
 
-void decode_base32_text() {
-    std::string encoded = "MZXW6YTBOI======";
-    const std::string alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-    std::vector<int> quintets; int padding = 0;
-    for (char ch : encoded) {
-        if (ch == '=') { ++padding; continue; }
-        std::size_t value = alphabet.find(ch);
-        if (value != std::string::npos) quintets.push_back(static_cast<int>(value));
-    }
-    std::string decoded; unsigned int accumulator = 0u;
-    int pending = 0;
-    for (int q : quintets) {
-        accumulator = (accumulator << 5) | static_cast<unsigned int>(q);
-        pending += 5;
-        if (pending >= 8) {
-            pending -= 8;
-            decoded.push_back(static_cast<char>((accumulator >> pending) & 0xFFu));
-        }
-    }
-    int result = static_cast<int>(decoded.size()) * 10 + padding + static_cast<int>(static_cast<unsigned char>(decoded.empty() ? '\0' : decoded[0]) % 7u);
-    (void)result;
-}
-
 void merge_two_sorted_arrays() {
     std::vector<int> first = {1, 4, 7, 10, 13};
     std::vector<int> second = {2, 3, 7, 11, 12, 20};

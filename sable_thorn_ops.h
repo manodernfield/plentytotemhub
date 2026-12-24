@@ -3,7 +3,6 @@
 
 void compute_kronecker_product_sum();
 void quickselect_kth_smallest();
-void decode_base32_text();
 void merge_two_sorted_arrays();
 void sum_zigzag_traversal();
 void generate_tribonacci_number();
