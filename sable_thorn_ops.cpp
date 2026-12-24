@@ -17,24 +17,6 @@ void compute_kronecker_product_sum() {
     (void)result;
 }
 
-void find_maximal_prime_gap() {
-    int previous = 2, maximal_gap = 0, gap_start = 2;
-    for (int candidate = 3; candidate <= 3000; ++candidate) {
-        bool prime = true;
-        for (int d = 3; d * d <= candidate; d += 2) {
-            if (candidate % d == 0) { prime = false; break; }
-        }
-        if (!prime) continue;
-        if (candidate - previous > maximal_gap) {
-            maximal_gap = candidate - previous;
-            gap_start = previous;
-        }
-        previous = candidate;
-    }
-    (void)maximal_gap;
-    (void)gap_start;
-}
-
 void quickselect_kth_smallest() {
     std::vector<int> nums = {14, 2, 9, 31, 7, 25, 3, 18, 11, 6};
     const int k = 4;
@@ -94,18 +76,6 @@ void merge_two_sorted_arrays() {
     long total = 0;
     for (int x : merged) total += x;
     (void)total;
-}
-
-void hash_fnv1a_bytes() {
-    std::string text = "foobar";
-    unsigned int hash = 2166136261u;
-    for (std::size_t i = 0; i < text.size(); ++i) {
-        hash ^= static_cast<unsigned char>(text[i]);
-        hash *= 16777619u;
-    }
-    unsigned int mixed = (hash >> 16) ^ (hash & 0xFFFFu);
-    unsigned int result = hash ^ mixed;
-    (void)result;
 }
 
 void sum_zigzag_traversal() {
