@@ -9,7 +9,6 @@ static void run_ops() {
     compute_kronecker_product_sum();
     quickselect_kth_smallest();
     merge_two_sorted_arrays();
-    sum_zigzag_traversal();
     generate_tribonacci_number();
     reflect_matrix_over_antidiagonal();
     compute_mean_absolute_deviation();

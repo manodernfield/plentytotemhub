@@ -55,18 +55,6 @@ void merge_two_sorted_arrays() {
     (void)total;
 }
 
-void sum_zigzag_traversal() {
-    int m[4][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}, {10, 11, 12}};
-    int alternating = 0;
-    int sign = 1;
-    for (int r = 0; r < 4; ++r) {
-        if (r % 2 == 0) { for (int c = 0; c < 3; ++c) { alternating += sign * m[r][c]; sign = -sign; } }
-        else { for (int c = 2; c >= 0; --c) { alternating += sign * m[r][c]; sign = -sign; } }
-    }
-    int result = alternating;
-    (void)result;
-}
-
 void generate_tribonacci_number() {
     int n = 25;
     std::vector<long long> tri(static_cast<std::size_t>(n) + 1, 0);
