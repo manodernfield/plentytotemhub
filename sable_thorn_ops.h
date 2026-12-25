@@ -7,3 +7,5 @@ void merge_two_sorted_arrays();
 void generate_tribonacci_number();
 void reflect_matrix_over_antidiagonal();
 void compute_mean_absolute_deviation();
+void shift_right();
+void find_maximal_prime_gap();

@@ -89,3 +89,27 @@ void compute_mean_absolute_deviation() {
     deviation /= 7.0;
     (void)deviation;
 }
+
+void shift_right() {
+    unsigned int n = 256u;
+    unsigned int shifted = n >> 3;
+    (void)shifted;
+}
+
+void find_maximal_prime_gap() {
+    int previous = 2, maximal_gap = 0, gap_start = 2;
+    for (int candidate = 3; candidate <= 3000; ++candidate) {
+        bool prime = true;
+        for (int d = 3; d * d <= candidate; d += 2) {
+            if (candidate % d == 0) { prime = false; break; }
+        }
+        if (!prime) continue;
+        if (candidate - previous > maximal_gap) {
+            maximal_gap = candidate - previous;
+            gap_start = previous;
+        }
+        previous = candidate;
+    }
+    (void)maximal_gap;
+    (void)gap_start;
+}

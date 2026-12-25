@@ -12,6 +12,8 @@ static void run_ops() {
     generate_tribonacci_number();
     reflect_matrix_over_antidiagonal();
     compute_mean_absolute_deviation();
+    shift_right();
+    find_maximal_prime_gap();
 }
 
 int main() {
