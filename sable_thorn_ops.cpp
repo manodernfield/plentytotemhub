@@ -113,3 +113,46 @@ void find_maximal_prime_gap() {
     (void)maximal_gap;
     (void)gap_start;
 }
+
+void encode_ascii85_block() {
+    unsigned int words[2] = {0x12345678u, 0u};
+    std::string encoded;
+    for (int w = 0; w < 2; ++w) {
+        if (words[w] == 0u) {
+            encoded += 'z';
+            continue;
+        }
+        char group[5];
+        unsigned int value = words[w];
+        for (int k = 4; k >= 0; --k) {
+            group[k] = static_cast<char>('!' + value % 85u);
+            value /= 85u;
+        }
+        encoded.append(group, 5);
+    }
+    std::size_t result = encoded.size();
+    (void)result;
+}
+
+void decode_base32_text() {
+    std::string encoded = "MZXW6YTBOI======";
+    const std::string alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+    std::vector<int> quintets; int padding = 0;
+    for (char ch : encoded) {
+        if (ch == '=') { ++padding; continue; }
+        std::size_t value = alphabet.find(ch);
+        if (value != std::string::npos) quintets.push_back(static_cast<int>(value));
+    }
+    std::string decoded; unsigned int accumulator = 0u;
+    int pending = 0;
+    for (int q : quintets) {
+        accumulator = (accumulator << 5) | static_cast<unsigned int>(q);
+        pending += 5;
+        if (pending >= 8) {
+            pending -= 8;
+            decoded.push_back(static_cast<char>((accumulator >> pending) & 0xFFu));
+        }
+    }
+    int result = static_cast<int>(decoded.size()) * 10 + padding + static_cast<int>(static_cast<unsigned char>(decoded.empty() ? '\0' : decoded[0]) % 7u);
+    (void)result;
+}

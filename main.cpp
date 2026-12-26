@@ -14,6 +14,8 @@ static void run_ops() {
     compute_mean_absolute_deviation();
     shift_right();
     find_maximal_prime_gap();
+    encode_ascii85_block();
+    decode_base32_text();
 }
 
 int main() {
